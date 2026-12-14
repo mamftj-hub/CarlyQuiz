@@ -1,0 +1,1111 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Examen Diagnóstico de Inglés A1–B1 | Carla Puyo's English Course</title>
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <!-- Google Fonts: Inter & Fraunces para un toque editorial limpio y acogedor -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,600&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            serif: ['Fraunces', 'serif'],
+          },
+          colors: {
+            cream: '#FAF8F5',
+            creamDark: '#F2EDE4',
+            sage: {
+              50: '#F4F7F4',
+              100: '#E4ECE5',
+              200: '#C8D9CA',
+              400: '#8FA893',
+              600: '#5C7A61',
+              700: '#46604B',
+            },
+            rose: {
+              50: '#FDF6F6',
+              100: '#F8E6E7',
+              200: '#EED0D2',
+              400: '#D49A9E',
+              600: '#B06A70',
+            },
+            slateBlue: {
+              50: '#F3F6F9',
+              100: '#E2E9F0',
+              200: '#C5D3E0',
+              500: '#647C94',
+              700: '#3D5268',
+              800: '#2A394A',
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #FAF8F5;
+      color: #2A394A;
+      overflow-x: hidden;
+    }
+
+    /* Fondos suaves estilo acuarela pastel */
+    .watercolor-bg {
+      background-image:
+        radial-gradient(circle at 12% 18%, rgba(200, 217, 202, 0.42) 0%, transparent 45%),
+        radial-gradient(circle at 88% 15%, rgba(238, 208, 210, 0.38) 0%, transparent 45%),
+        radial-gradient(circle at 80% 85%, rgba(197, 211, 224, 0.38) 0%, transparent 50%),
+        radial-gradient(circle at 15% 82%, rgba(242, 237, 228, 0.7) 0%, transparent 50%);
+      background-attachment: fixed;
+    }
+
+    .glass-card {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(255, 255, 255, 0.9);
+      box-shadow: 0 12px 35px -10px rgba(61, 82, 104, 0.08);
+    }
+
+    .fade-in {
+      animation: fadeIn 0.35s ease-out forwards;
+    }
+
+    @keyframes fadeIn {
+      from { opacity: 0; transform: translateY(8px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* Estilos limpios para impresión / Guardar PDF */
+    @media print {
+      body {
+        background: #FFFFFF !important;
+      }
+      .watercolor-bg {
+        background-image: none !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .glass-card {
+        box-shadow: none !important;
+        border: 1px solid #E2E9F0 !important;
+        background: #FFFFFF !important;
+      }
+      .print-break-inside {
+        break-inside: avoid;
+      }
+    }
+  </style>
+</head>
+<body class="watercolor-bg min-h-screen flex flex-col justify-between font-sans antialiased selection:bg-sage-200 selection:text-slateBlue-800">
+
+  <!-- Toast / Notificación flotante (sin alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden transform transition-all duration-300 translate-y-2 opacity-0 no-print">
+    <div id="toast-content" class="flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-lg bg-slateBlue-800 text-white text-sm font-medium">
+      <span id="toast-icon">✓</span>
+      <span id="toast-message">Mensaje</span>
+    </div>
+  </div>
+
+  <!-- Encabezado Institucional -->
+  <header class="w-full max-w-4xl mx-auto px-4 sm:px-6 pt-6 pb-2 flex items-center justify-between">
+    <div class="flex items-center gap-3">
+      <div class="w-10 h-10 rounded-2xl bg-gradient-to-br from-sage-200 via-rose-100 to-slateBlue-200 flex items-center justify-center shadow-sm border border-white">
+        <span class="font-serif font-semibold text-slateBlue-800 text-lg">CP</span>
+      </div>
+      <div>
+        <h1 class="font-serif font-semibold text-slateBlue-800 text-base sm:text-lg leading-tight">Carla Puyo's English Course</h1>
+        <p class="text-xs text-slateBlue-500 tracking-wide">Evaluación Diagnóstica de Nivelación • MCER A1–B1</p>
+      </div>
+    </div>
+    <div id="header-badge" class="hidden sm:flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-white/80 border border-sage-200 text-xs font-medium text-sage-700">
+      <span class="w-2 h-2 rounded-full bg-sage-600"></span>
+      <span>20 Preguntas • 10–15 min</span>
+    </div>
+  </header>
+
+  <!-- Contenedor Principal -->
+  <main class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 flex-grow flex items-center justify-center">
+
+    <!-- PANTALLA 1: BIENVENIDA Y REGISTRO DEL ESTUDIANTE -->
+    <section id="screen-welcome" class="w-full glass-card rounded-3xl p-6 sm:p-10 fade-in">
+      <div class="max-w-2xl mx-auto">
+        <div class="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-rose-50 border border-rose-200 text-rose-600 text-xs font-semibold mb-4">
+          <span>✨ Bienvenido/a al nuevo grupo</span>
+        </div>
+
+        <h2 class="font-serif text-2xl sm:text-4xl font-semibold text-slateBlue-800 leading-tight mb-3">
+          Examen Diagnóstico de Inglés
+        </h2>
+        <p class="text-slateBlue-700 text-sm sm:text-base leading-relaxed mb-6">
+          Esta prueba nos permitirá conocer tu punto de partida actual en inglés (niveles <strong>A1, A2 y B1</strong>) e identificar los temas gramaticales y de vocabulario específicos que debemos priorizar en nuestras próximas clases.
+        </p>
+
+        <!-- Tarjetas informativas -->
+        <div class="grid grid-cols-1 sm:grid-cols-3 gap-3 mb-8">
+          <div class="p-4 rounded-2xl bg-sage-50/90 border border-sage-200/70">
+            <div class="text-xs font-semibold uppercase tracking-wider text-sage-700 mb-1">Estructura</div>
+            <div class="text-sm font-medium text-slateBlue-800">20 preguntas progresivas (A1 → B1)</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-rose-50/90 border border-rose-200/70">
+            <div class="text-xs font-semibold uppercase tracking-wider text-rose-600 mb-1">Sinceridad</div>
+            <div class="text-sm font-medium text-slateBlue-800">No uses traductor; así sabremos cómo ayudarte</div>
+          </div>
+          <div class="p-4 rounded-2xl bg-slateBlue-50/90 border border-slateBlue-200/70">
+            <div class="text-xs font-semibold uppercase tracking-wider text-slateBlue-700 mb-1">Dictamen</div>
+            <div class="text-sm font-medium text-slateBlue-800">Reporte detallado listo para compartir</div>
+          </div>
+        </div>
+
+        <!-- Formulario de Registro -->
+        <form id="registration-form" class="space-y-4" novalidate>
+          <div>
+            <label for="student-name" class="block text-sm font-medium text-slateBlue-800 mb-1.5">
+              Nombre completo del estudiante <span class="text-rose-600">*</span>
+            </label>
+            <input
+              type="text"
+              id="student-name"
+              placeholder="Ej. María Fernanda Gómez"
+              required
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slateBlue-200 text-slateBlue-800 placeholder-slateBlue-500/60 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:border-transparent transition"
+            />
+            <p id="name-error" class="hidden text-xs text-rose-600 mt-1.5 font-medium">
+              Por favor, escribe tu nombre completo para personalizar tu dictamen.
+            </p>
+          </div>
+
+          <div>
+            <label for="student-group" class="block text-sm font-medium text-slateBlue-800 mb-1.5">
+              Correo electrónico o Horario / Grupo <span class="text-slateBlue-500 font-normal">(opcional)</span>
+            </label>
+            <input
+              type="text"
+              id="student-group"
+              placeholder="Ej. maria@correo.com o Grupo Sábados AM"
+              class="w-full px-4 py-3.5 rounded-2xl bg-white border border-slateBlue-200 text-slateBlue-800 placeholder-slateBlue-500/60 focus:outline-none focus:ring-2 focus:ring-sage-400 focus:border-transparent transition"
+            />
+          </div>
+
+          <div class="pt-3">
+            <button
+              type="submit"
+              class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-slateBlue-800 hover:bg-slateBlue-700 active:scale-[0.99] text-white font-medium text-base shadow-md shadow-slateBlue-800/15 transition flex items-center justify-center gap-2.5 cursor-pointer"
+            >
+              <span>Comenzar Examen Diagnóstico</span>
+              <svg xmlns="http://www.w3.org/2000/svg" class="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M13 7l5 5m0 0l-5 5m5-5H6" />
+              </svg>
+            </button>
+          </div>
+        </form>
+      </div>
+    </section>
+
+    <!-- PANTALLA 2: CUESTIONARIO INTERACTIVO (20 PREGUNTAS) -->
+    <section id="screen-quiz" class="hidden w-full glass-card rounded-3xl p-6 sm:p-10 fade-in">
+      <!-- Barra superior de progreso -->
+      <div class="mb-6">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
+          <div class="flex items-center gap-2">
+            <span id="question-counter" class="text-sm font-semibold text-slateBlue-800">Pregunta 1 de 20</span>
+            <span id="level-pill" class="px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-700 border border-sage-200">
+              Nivel A1
+            </span>
+          </div>
+          <span id="student-label-quiz" class="text-xs text-slateBlue-500 font-medium"></span>
+        </div>
+
+        <!-- Progress bar -->
+        <div class="w-full h-2.5 bg-slateBlue-100 rounded-full overflow-hidden">
+          <div id="progress-bar" class="h-full bg-gradient-to-r from-sage-400 via-rose-400 to-slateBlue-500 rounded-full transition-all duration-300" style="width: 5%"></div>
+        </div>
+      </div>
+
+      <!-- Contenedor de la pregunta actual -->
+      <div id="question-container" class="my-6">
+        <p class="text-xs font-medium uppercase tracking-wider text-slateBlue-500 mb-2">Selecciona la opción correcta para completar o responder:</p>
+        <h3 id="question-text" class="text-lg sm:text-2xl font-medium text-slateBlue-800 leading-snug mb-6">
+          <!-- Texto dinámico de la pregunta -->
+        </h3>
+
+        <!-- Opciones de respuesta -->
+        <div id="options-list" class="space-y-3">
+          <!-- Botones de opción generados dinámicamente -->
+        </div>
+      </div>
+
+      <!-- Navegación Inferior -->
+      <div class="pt-6 border-t border-slateBlue-100 flex items-center justify-between gap-3">
+        <button
+          type="button"
+          id="btn-prev"
+          class="px-5 py-3 rounded-2xl border border-slateBlue-200 bg-white hover:bg-slateBlue-50 text-slateBlue-700 font-medium text-sm transition disabled:opacity-40 disabled:pointer-events-none flex items-center gap-2 cursor-pointer"
+        >
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M15 19l-7-7 7-7" />
+          </svg>
+          <span>Anterior</span>
+        </button>
+
+        <div class="flex items-center gap-2 text-xs text-slateBlue-500 hidden sm:flex">
+          <span id="answered-count">0 de 20 respondidas</span>
+        </div>
+
+        <button
+          type="button"
+          id="btn-next"
+          class="px-6 py-3 rounded-2xl bg-slateBlue-800 hover:bg-slateBlue-700 text-white font-medium text-sm shadow-sm transition flex items-center gap-2 cursor-pointer"
+        >
+          <span id="btn-next-text">Siguiente</span>
+          <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M9 5l7 7-7 7" />
+          </svg>
+        </button>
+      </div>
+    </section>
+
+    <!-- PANTALLA 3: DICTAMEN DIAGNÓSTICO Y REPORTE DE FALENCIAS -->
+    <section id="screen-results" class="hidden w-full space-y-6 fade-in">
+      <!-- Tarjeta Principal del Dictamen -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 print-break-inside">
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-4 pb-6 border-b border-slateBlue-100">
+          <div>
+            <span class="inline-block px-3 py-1 rounded-full bg-sage-100 text-sage-700 text-xs font-semibold mb-2">
+              Dictamen Diagnóstico Oficial
+            </span>
+            <h2 id="res-student-name" class="font-serif text-2xl sm:text-3xl font-semibold text-slateBlue-800">
+              Nombre del Estudiante
+            </h2>
+            <p id="res-student-meta" class="text-xs sm:text-sm text-slateBlue-500 mt-0.5">
+              Fecha de evaluación
+            </p>
+          </div>
+
+          <div class="flex items-center gap-4 bg-creamDark/80 px-5 py-3.5 rounded-2xl border border-slateBlue-100">
+            <div class="text-right">
+              <div class="text-xs font-medium text-slateBlue-500">Puntaje Global</div>
+              <div class="text-2xl sm:text-3xl font-bold text-slateBlue-800">
+                <span id="res-total-score">0</span><span class="text-base font-normal text-slateBlue-500">/20</span>
+              </div>
+            </div>
+            <div class="h-10 w-px bg-slateBlue-200"></div>
+            <div>
+              <div class="text-xs font-medium text-slateBlue-500">Precisión</div>
+              <div id="res-percentage" class="text-xl sm:text-2xl font-bold text-sage-700">0%</div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Caja de Nivel Aproximado (Veredicto) -->
+        <div id="verdict-box" class="my-6 p-6 rounded-2xl bg-gradient-to-br from-sage-50 via-white to-rose-50 border border-sage-200">
+          <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-3 mb-2">
+            <span class="text-xs font-bold uppercase tracking-wider text-sage-700">Nivel Aproximado Estimado (MCER)</span>
+            <span id="verdict-badge" class="self-start sm:self-auto px-3.5 py-1 rounded-full text-xs font-bold bg-slateBlue-800 text-white">
+              NIVEL A2
+            </span>
+          </div>
+          <h3 id="verdict-title" class="font-serif text-xl sm:text-2xl font-semibold text-slateBlue-800 mb-2">
+            Nivel A2 (Elemental / Plataforma)
+          </h3>
+          <p id="verdict-description" class="text-sm sm:text-base text-slateBlue-700 leading-relaxed">
+            Descripción del nivel...
+          </p>
+        </div>
+
+        <!-- Desglose por Niveles (A1, A2, B1) -->
+        <div class="mt-6">
+          <h4 class="text-sm font-semibold text-slateBlue-800 mb-4">Desempeño por Nivel del Marco Común Europeo</h4>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
+            <!-- A1 -->
+            <div class="p-4 rounded-2xl bg-white border border-sage-200/80">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-sage-100 text-sage-700">Nivel A1</span>
+                <span id="score-a1-text" class="text-sm font-bold text-slateBlue-800">0/7</span>
+              </div>
+              <div class="w-full h-2 bg-sage-50 rounded-full overflow-hidden mb-1.5">
+                <div id="bar-a1" class="h-full bg-sage-600 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slateBlue-500">Bases esenciales y rutinas</p>
+            </div>
+
+            <!-- A2 -->
+            <div class="p-4 rounded-2xl bg-white border border-rose-200/80">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-rose-100 text-rose-600">Nivel A2</span>
+                <span id="score-a2-text" class="text-sm font-bold text-slateBlue-800">0/7</span>
+              </div>
+              <div class="w-full h-2 bg-rose-50 rounded-full overflow-hidden mb-1.5">
+                <div id="bar-a2" class="h-full bg-rose-400 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slateBlue-500">Experiencias, planes y comparaciones</p>
+            </div>
+
+            <!-- B1 -->
+            <div class="p-4 rounded-2xl bg-white border border-slateBlue-200/80">
+              <div class="flex items-center justify-between mb-2">
+                <span class="text-xs font-bold px-2.5 py-0.5 rounded-lg bg-slateBlue-100 text-slateBlue-700">Nivel B1</span>
+                <span id="score-b1-text" class="text-sm font-bold text-slateBlue-800">0/6</span>
+              </div>
+              <div class="w-full h-2 bg-slateBlue-50 rounded-full overflow-hidden mb-1.5">
+                <div id="bar-b1" class="h-full bg-slateBlue-500 rounded-full transition-all duration-500" style="width: 0%"></div>
+              </div>
+              <p class="text-xs text-slateBlue-500">Hipótesis, deducción y fluidez</p>
+            </div>
+          </div>
+        </div>
+
+        <!-- Botones de Acción (Compartir / Imprimir) -->
+        <div class="mt-8 pt-6 border-t border-slateBlue-100 flex flex-wrap items-center gap-3 no-print">
+          <button
+            type="button"
+            id="btn-copy-summary"
+            class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-slateBlue-800 hover:bg-slateBlue-700 text-white font-medium text-sm shadow-sm transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M8 5H6a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2v-1M8 5a2 2 0 002 2h2a2 2 0 002-2M8 5a2 2 0 012-2h2a2 2 0 012 2m0 0h2a2 2 0 012 2v3m2 4H10m0 0l3-3m-3 3l3 3" />
+            </svg>
+            <span>Copiar Resumen de Resultados</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-print"
+            class="flex-1 sm:flex-none px-6 py-3.5 rounded-2xl bg-white hover:bg-sage-50 border border-slateBlue-200 text-slateBlue-800 font-medium text-sm transition flex items-center justify-center gap-2 cursor-pointer"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" class="w-4 h-4" fill="none" viewBox="0 0 24 24" stroke="currentColor" stroke-width="2">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z" />
+            </svg>
+            <span>Imprimir / Guardar PDF</span>
+          </button>
+
+          <button
+            type="button"
+            id="btn-restart"
+            class="w-full sm:w-auto sm:ml-auto px-4 py-3 rounded-2xl text-slateBlue-500 hover:text-slateBlue-800 text-xs font-medium transition cursor-pointer"
+          >
+            Reiniciar prueba
+          </button>
+        </div>
+      </div>
+
+      <!-- Sección: Temas Específicos a Priorizar (Falencias Detectadas) -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 print-break-inside">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-9 h-9 rounded-xl bg-rose-100 text-rose-600 flex items-center justify-center font-bold">!</div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slateBlue-800">
+            Temas Específicos a Priorizar (Falencias Detectadas)
+          </h3>
+        </div>
+        <p class="text-sm text-slateBlue-600 mb-6">
+          Estos son los temas gramaticales y de vocabulario donde se detectaron oportunidades de mejora. Los usaremos como guía para personalizar tu aprendizaje:
+        </p>
+
+        <div id="weak-areas-container" class="space-y-4">
+          <!-- Tarjetas detalladas de cada falencia -->
+        </div>
+      </div>
+
+      <!-- Sección: Fortalezas Demostradas -->
+      <div class="glass-card rounded-3xl p-6 sm:p-10 print-break-inside">
+        <div class="flex items-center gap-3 mb-2">
+          <div class="w-9 h-9 rounded-xl bg-sage-100 text-sage-700 flex items-center justify-center font-bold">✓</div>
+          <h3 class="font-serif text-xl sm:text-2xl font-semibold text-slateBlue-800">
+            Fortalezas Demostradas
+          </h3>
+        </div>
+        <p class="text-sm text-slateBlue-600 mb-5">
+          Temas que ya dominas con seguridad y que servirán como base sólida para avanzar:
+        </p>
+
+        <div id="strengths-container" class="flex flex-wrap gap-2.5">
+          <!-- Pills de temas acertados -->
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Pie de Página -->
+  <footer class="w-full max-w-4xl mx-auto px-4 sm:px-6 py-6 text-center text-xs text-slateBlue-500 no-print">
+    <p>Carla Puyo's English Course • Diagnóstico Pedagógico Personalizado (MCER A1–B1)</p>
+  </footer>
+
+  <!-- Lógica de la Aplicación -->
+  <script>
+    // Banco de 20 preguntas cuidadosamente diseñadas para A1 (7), A2 (7) y B1 (6)
+    const QUESTIONS = [
+      // ==================== NIVEL A1 (7 PREGUNTAS) ====================
+      {
+        id: 1,
+        level: 'A1',
+        topic: 'Present Simple & Daily Routines (tercera persona -s)',
+        question: 'Select the correct sentence to talk about a daily routine:',
+        options: [
+          'She drink coffee every morning.',
+          'She drinks coffee every morning.',
+          'She is drink coffee every morning.',
+          'She drinking coffee every morning.'
+        ],
+        correctIndex: 1,
+        explanation: 'En Present Simple, cuando el sujeto es tercera persona del singular (he, she, it), debemos añadir "-s" al verbo principal para hablar de hábitos o rutinas ("She drinks").'
+      },
+      {
+        id: 2,
+        level: 'A1',
+        topic: 'Verbo "To Be" en Pasado Simple (was / were)',
+        question: 'Complete the question: "___ they at the office yesterday afternoon?"',
+        options: [
+          'Did',
+          'Was',
+          'Were',
+          'Are'
+        ],
+        correctIndex: 2,
+        explanation: 'Para preguntar por estados o ubicaciones en el pasado sin otro verbo de acción, usamos el pasado de "to be". Con el pronombre plural "they", la forma correcta es "Were".'
+      },
+      {
+        id: 3,
+        level: 'A1',
+        topic: 'Cuantificadores: Contables e Incontables (some / any)',
+        question: 'Choose the right word: "We don\'t have ___ milk left for breakfast."',
+        options: [
+          'some',
+          'any',
+          'many',
+          'a'
+        ],
+        correctIndex: 1,
+        explanation: 'En oraciones negativas con sustantivos incontables (como "milk") o plurales, usamos "any" en lugar de "some".'
+      },
+      {
+        id: 4,
+        level: 'A1',
+        topic: 'Preposiciones de Tiempo y Lugar (in / on / at)',
+        question: 'Complete the sentence: "My English class starts ___ 6:30 PM ___ Tuesdays."',
+        options: [
+          'in / on',
+          'at / in',
+          'at / on',
+          'on / at'
+        ],
+        correctIndex: 2,
+        explanation: 'Usamos "at" para horas exactas (at 6:30 PM) y "on" para los días de la semana (on Tuesdays).'
+      },
+      {
+        id: 5,
+        level: 'A1',
+        topic: 'Present Continuous vs. Present Simple (ahora vs. rutina)',
+        question: 'Look! It ___ outside, so take your umbrella.',
+        options: [
+          'rains',
+          'is raining',
+          'raining',
+          'rain'
+        ],
+        correctIndex: 1,
+        explanation: 'La expresión "Look!" indica que la acción está ocurriendo en este preciso momento, por lo que necesitamos el Present Continuous ("is raining").'
+      },
+      {
+        id: 6,
+        level: 'A1',
+        topic: 'Verbo Modal "Can" (habilidad y estructura sin "to")',
+        question: 'Which sentence is grammatically correct?',
+        options: [
+          'He cans speak French very well.',
+          'He can to speak French very well.',
+          'He can speak French very well.',
+          'He can speaking French very well.'
+        ],
+        correctIndex: 2,
+        explanation: 'Los verbos modales como "can" nunca llevan "-s" en tercera persona y siempre van seguidos del verbo principal en infinitivo sin "to" ("can speak").'
+      },
+      {
+        id: 7,
+        level: 'A1',
+        topic: 'Pronombres Objeto y Adjetivos Posesivos',
+        question: 'Complete the sentence: "I love that song! Do you know ___?"',
+        options: [
+          'it',
+          'its',
+          'him',
+          'she'
+        ],
+        correctIndex: 0,
+        explanation: 'Después del verbo ("know") necesitamos un pronombre objeto. Como reemplaza a "that song" (singular, cosa), el pronombre objeto correcto es "it".'
+      },
+
+      // ==================== NIVEL A2 (7 PREGUNTAS) ====================
+      {
+        id: 8,
+        level: 'A2',
+        topic: 'Past Continuous vs. Past Simple (acciones interrumpidas)',
+        question: 'Complete the sentence: "While I ___ dinner, my phone suddenly rang."',
+        options: [
+          'cooked',
+          'was cooking',
+          'am cooking',
+          'were cooking'
+        ],
+        correctIndex: 1,
+        explanation: 'Usamos Past Continuous ("was cooking") para describir una acción larga en progreso en el pasado que fue interrumpida por una acción corta en Past Simple ("rang").'
+      },
+      {
+        id: 9,
+        level: 'A2',
+        topic: 'Adjetivos Comparativos y Superlativos',
+        question: 'Choose the correct comparative form: "This new laptop is much ___ than my old one."',
+        options: [
+          'more fast',
+          'fastest',
+          'faster',
+          'more faster'
+        ],
+        correctIndex: 2,
+        explanation: 'Los adjetivos cortos de una sílaba como "fast" forman su comparativo añadiendo "-er" ("faster"), sin usar "more".'
+      },
+      {
+        id: 10,
+        level: 'A2',
+        topic: 'Present Perfect (experiencias y tiempo no terminado)',
+        question: 'Select the best option: "I ___ to London twice this year."',
+        options: [
+          'went',
+          'have been',
+          'was',
+          'have go'
+        ],
+        correctIndex: 1,
+        explanation: 'Para hablar de experiencias de vida o acciones ocurridas en un período de tiempo que aún no termina ("this year"), usamos Present Perfect ("have been").'
+      },
+      {
+        id: 11,
+        level: 'A2',
+        topic: 'Formas de Futuro ("going to" para planes vs. "will")',
+        question: 'Complete the dialogue: "— Why did you buy paint? — Because I ___ paint my bedroom this weekend."',
+        options: [
+          'will',
+          'am going to',
+          'going to',
+          'paint'
+        ],
+        correctIndex: 1,
+        explanation: 'Cuando hablamos de un plan o intención ya decidida antes del momento de hablar (ya compró la pintura), usamos "be going to" ("am going to").'
+      },
+      {
+        id: 12,
+        level: 'A2',
+        topic: 'First Conditional (posibilidades reales en el futuro)',
+        question: 'Complete the conditional sentence: "If it ___ tomorrow, we will stay at home."',
+        options: [
+          'will rain',
+          'rained',
+          'rains',
+          'is rain'
+        ],
+        correctIndex: 2,
+        explanation: 'En el First Conditional, la cláusula con "If" siempre va en Present Simple ("If it rains"), mientras que el resultado lleva "will" ("we will stay").'
+      },
+      {
+        id: 13,
+        level: 'A2',
+        topic: 'Modales de Obligación y Consejo (should / have to / mustn\'t)',
+        question: 'Choose the right modal: "You ___ touch that wire; it is extremely dangerous!"',
+        options: [
+          'don\'t have to',
+          'mustn\'t',
+          'shouldn\'t to',
+          'haven\'t to'
+        ],
+        correctIndex: 1,
+        explanation: '"Mustn\'t" expresa prohibición fuerte o advertencia de peligro, mientras que "don\'t have to" significa que algo no es necesario (ausencia de obligación).'
+      },
+      {
+        id: 14,
+        level: 'A2',
+        topic: 'Past Simple: Verbos Irregulares y Preguntas (did + forma base)',
+        question: 'Select the correct question in the past:',
+        options: [
+          'Where did you went last night?',
+          'Where you went last night?',
+          'Where did you go last night?',
+          'Where was you go last night?'
+        ],
+        correctIndex: 2,
+        explanation: 'Al hacer preguntas en Past Simple con el auxiliar "did", el verbo principal debe volver a su forma base ("go", no "went").'
+      },
+
+      // ==================== NIVEL B1 (6 PREGUNTAS) ====================
+      {
+        id: 15,
+        level: 'B1',
+        topic: 'Second Conditional (situaciones hipotéticas o irreales)',
+        question: 'Complete the sentence: "If I ___ more free time, I would learn to play the piano."',
+        options: [
+          'have',
+          'would have',
+          'had',
+          'will have'
+        ],
+        correctIndex: 2,
+        explanation: 'El Second Conditional describe situaciones hipotéticas en el presente o futuro. Su estructura es: If + Past Simple ("had"), ... would + infinitivo ("would learn").'
+      },
+      {
+        id: 16,
+        level: 'B1',
+        topic: 'Voz Pasiva (Past Simple & Present Simple Passive)',
+        question: 'Choose the right passive form: "The new city museum ___ by the mayor last month."',
+        options: [
+          'opened',
+          'was opened',
+          'is opened',
+          'has opened'
+        ],
+        correctIndex: 1,
+        explanation: 'El sujeto ("The new city museum") recibe la acción y la referencia temporal es pasada ("last month"), por lo que necesitamos la voz pasiva en pasado: "was opened".'
+      },
+      {
+        id: 17,
+        level: 'B1',
+        topic: 'Modales de Deducción Lógica (must be / can\'t be / might be)',
+        question: 'She isn\'t answering her phone and her car is gone; she ___ in a meeting.',
+        options: [
+          'must be',
+          'can\'t be',
+          'must to be',
+          'should have'
+        ],
+        correctIndex: 0,
+        explanation: 'Cuando tenemos evidencia lógica que nos lleva a concluir que algo es muy probable en el presente, usamos el modal de deducción "must be".'
+      },
+      {
+        id: 18,
+        level: 'B1',
+        topic: 'Present Perfect Continuous vs. Simple (duración con for/since)',
+        question: 'Complete the sentence: "They ___ in this neighborhood since 2019."',
+        options: [
+          'are living',
+          'have been living',
+          'lived',
+          'were living'
+        ],
+        correctIndex: 1,
+        explanation: 'Para enfatizar la continuidad de una acción que empezó en el pasado ("since 2019") y sigue ocurriendo hoy, usamos Present Perfect Continuous ("have been living").'
+      },
+      {
+        id: 19,
+        level: 'B1',
+        topic: 'Oraciones de Relativo / Relative Clauses (who, which, where, whose)',
+        question: 'Choose the correct relative pronoun: "That is the colleague ___ project won the international award."',
+        options: [
+          'who',
+          'which',
+          'whose',
+          'whom'
+        ],
+        correctIndex: 2,
+        explanation: 'Usamos "whose" para indicar posesión dentro de una oración de relativo ("el colega cuyo proyecto ganó el premio").'
+      },
+      {
+        id: 20,
+        level: 'B1',
+        topic: 'Collocations Naturales y Phrasal Verbs (make vs. do / phrasal verbs)',
+        question: 'Choose the most natural collocation: "We need to ___ a final decision before Friday afternoon."',
+        options: [
+          'do',
+          'make',
+          'take up',
+          'get'
+        ],
+        correctIndex: 1,
+        explanation: 'En inglés natural, la colocación correcta con "a decision" es siempre el verbo "make" ("make a decision"), nunca "do".'
+      }
+    ];
+
+    // Estado de la aplicación
+    const state = {
+      studentName: '',
+      studentGroup: '',
+      currentIndex: 0,
+      answers: new Array(QUESTIONS.length).fill(null),
+      summaryTextForClipboard: ''
+    };
+
+    // Referencias al DOM
+    const screenWelcome = document.getElementById('screen-welcome');
+    const screenQuiz = document.getElementById('screen-quiz');
+    const screenResults = document.getElementById('screen-results');
+
+    const regForm = document.getElementById('registration-form');
+    const inputName = document.getElementById('student-name');
+    const inputGroup = document.getElementById('student-group');
+    const nameError = document.getElementById('name-error');
+
+    const questionCounter = document.getElementById('question-counter');
+    const levelPill = document.getElementById('level-pill');
+    const studentLabelQuiz = document.getElementById('student-label-quiz');
+    const progressBar = document.getElementById('progress-bar');
+    const questionText = document.getElementById('question-text');
+    const optionsList = document.getElementById('options-list');
+    const answeredCount = document.getElementById('answered-count');
+    const btnPrev = document.getElementById('btn-prev');
+    const btnNext = document.getElementById('btn-next');
+    const btnNextText = document.getElementById('btn-next-text');
+
+    // Función de notificación elegante (reemplaza alert)
+    let toastTimeout;
+    function showToast(message, isError = false) {
+      const toast = document.getElementById('toast');
+      const toastContent = document.getElementById('toast-content');
+      const toastIcon = document.getElementById('toast-icon');
+      const toastMessage = document.getElementById('toast-message');
+
+      toastMessage.textContent = message;
+      toastIcon.textContent = isError ? '!' : '✓';
+      toastContent.className = isError
+        ? 'flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-lg bg-rose-600 text-white text-sm font-medium'
+        : 'flex items-center gap-3 px-5 py-3.5 rounded-2xl shadow-lg bg-slateBlue-800 text-white text-sm font-medium';
+
+      toast.classList.remove('hidden');
+      requestAnimationFrame(() => {
+        toast.classList.remove('translate-y-2', 'opacity-0');
+      });
+
+      clearTimeout(toastTimeout);
+      toastTimeout = setTimeout(() => {
+        toast.classList.add('translate-y-2', 'opacity-0');
+        setTimeout(() => toast.classList.add('hidden'), 300);
+      }, 3200);
+    }
+
+    // Inicio del Examen desde el formulario
+    regForm.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const nameVal = inputName.value.trim();
+      if (!nameVal) {
+        nameError.classList.remove('hidden');
+        inputName.classList.add('border-rose-400', 'ring-2', 'ring-rose-200');
+        inputName.focus();
+        return;
+      }
+
+      nameError.classList.add('hidden');
+      inputName.classList.remove('border-rose-400', 'ring-2', 'ring-rose-200');
+
+      state.studentName = nameVal;
+      state.studentGroup = inputGroup.value.trim();
+      state.currentIndex = 0;
+      state.answers = new Array(QUESTIONS.length).fill(null);
+
+      studentLabelQuiz.textContent = `Estudiante: ${state.studentName}`;
+
+      screenWelcome.classList.add('hidden');
+      screenQuiz.classList.remove('hidden');
+      renderQuestion();
+    });
+
+    // Renderizar pregunta actual
+    function renderQuestion() {
+      const q = QUESTIONS[state.currentIndex];
+      const total = QUESTIONS.length;
+
+      questionCounter.textContent = `Pregunta ${state.currentIndex + 1} de ${total}`;
+
+      // Estilo de etiqueta según nivel
+      levelPill.textContent = `Nivel ${q.level}`;
+      if (q.level === 'A1') {
+        levelPill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-sage-100 text-sage-700 border border-sage-200';
+      } else if (q.level === 'A2') {
+        levelPill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-rose-100 text-rose-600 border border-rose-200';
+      } else {
+        levelPill.className = 'px-2.5 py-0.5 rounded-full text-xs font-semibold bg-slateBlue-100 text-slateBlue-700 border border-slateBlue-200';
+      }
+
+      // Barra de progreso
+      const progressPercent = ((state.currentIndex + 1) / total) * 100;
+      progressBar.style.width = `${progressPercent}%`;
+
+      // Contador de respondidas
+      const totalAnswered = state.answers.filter(a => a !== null).length;
+      answeredCount.textContent = `${totalAnswered} de ${total} respondidas`;
+
+      // Texto de pregunta
+      questionText.textContent = q.question;
+
+      // Renderizar opciones
+      const letters = ['A', 'B', 'C', 'D'];
+      optionsList.innerHTML = '';
+
+      q.options.forEach((opt, idx) => {
+        const isSelected = state.answers[state.currentIndex] === idx;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = isSelected
+          ? 'w-full text-left p-4 rounded-2xl border-2 border-slateBlue-700 bg-slateBlue-50/90 text-slateBlue-800 font-medium shadow-sm transition flex items-center gap-3.5 cursor-pointer'
+          : 'w-full text-left p-4 rounded-2xl border border-slateBlue-200/90 bg-white hover:bg-creamDark/60 hover:border-slateBlue-300 text-slateBlue-700 transition flex items-center gap-3.5 cursor-pointer';
+
+        btn.innerHTML = `
+          <span class="w-8 h-8 rounded-xl flex-shrink-0 flex items-center justify-center text-xs font-bold transition ${
+            isSelected
+              ? 'bg-slateBlue-800 text-white'
+              : 'bg-slateBlue-100 text-slateBlue-700'
+          }">${letters[idx]}</span>
+          <span class="text-sm sm:text-base">${opt}</span>
+        `;
+
+        btn.addEventListener('click', () => {
+          state.answers[state.currentIndex] = idx;
+          renderQuestion();
+        });
+
+        optionsList.appendChild(btn);
+      });
+
+      // Estado botones Anterior / Siguiente
+      btnPrev.disabled = state.currentIndex === 0;
+      if (state.currentIndex === total - 1) {
+        btnNextText.textContent = 'Finalizar y Ver Dictamen';
+      } else {
+        btnNextText.textContent = 'Siguiente';
+      }
+    }
+
+    btnPrev.addEventListener('click', () => {
+      if (state.currentIndex > 0) {
+        state.currentIndex--;
+        renderQuestion();
+      }
+    });
+
+    btnNext.addEventListener('click', () => {
+      if (state.answers[state.currentIndex] === null) {
+        showToast('Selecciona una opción antes de continuar.', true);
+        return;
+      }
+
+      if (state.currentIndex < QUESTIONS.length - 1) {
+        state.currentIndex++;
+        renderQuestion();
+      } else {
+        // Verificar si faltó alguna por responder
+        const firstUnanswered = state.answers.findIndex(a => a === null);
+        if (firstUnanswered !== -1) {
+          state.currentIndex = firstUnanswered;
+          renderQuestion();
+          showToast(`Aún falta responder la pregunta ${firstUnanswered + 1}.`, true);
+          return;
+        }
+        generateDiagnosticReport();
+      }
+    });
+
+    // Generar el Dictamen Diagnóstico Final
+    function generateDiagnosticReport() {
+      let scoreA1 = 0;
+      let scoreA2 = 0;
+      let scoreB1 = 0;
+
+      const weakAreas = [];
+      const strengths = [];
+
+      QUESTIONS.forEach((q, idx) => {
+        const userChoiceIdx = state.answers[idx];
+        const isCorrect = userChoiceIdx === q.correctIndex;
+
+        if (isCorrect) {
+          if (q.level === 'A1') scoreA1++;
+          if (q.level === 'A2') scoreA2++;
+          if (q.level === 'B1') scoreB1++;
+          strengths.push(q);
+        } else {
+          weakAreas.push({
+            ...q,
+            userAnswerText: q.options[userChoiceIdx],
+            correctAnswerText: q.options[q.correctIndex]
+          });
+        }
+      });
+
+      const totalScore = scoreA1 + scoreA2 + scoreB1;
+      const percentage = Math.round((totalScore / QUESTIONS.length) * 100);
+
+      // Lógica de Dictamen MCER (A1, A2, B1)
+      let verdictBadge = '';
+      let verdictTitle = '';
+      let verdictDescription = '';
+
+      if (scoreA1 < 5) {
+        verdictBadge = 'PRE-A1 / PRINCIPIANTE ABSOLUTO';
+        verdictTitle = 'Nivel Pre-A1 (Bases Iniciales)';
+        verdictDescription = 'Estás dando tus primeros pasos en inglés. Es muy recomendable consolidar primero las estructuras esenciales del nivel A1 (Present Simple, verbo To Be en pasado, preposiciones y vocabulario cotidiano) antes de avanzar a tiempos compuestos.';
+      } else if (scoreA2 < 5) {
+        verdictBadge = 'NIVEL A1 CONSOLIDADO';
+        verdictTitle = 'Nivel A1 (Principiante / Acceso)';
+        verdictDescription = 'Tienes un buen dominio de las bases esenciales (A1) para comunicarte en situaciones cotidianas sencillas. El siguiente objetivo ideal para ti es trabajar los tiempos pasados, comparativos, planes futuros y el Present Perfect propios del nivel A2.';
+      } else if (scoreB1 < 4) {
+        verdictBadge = 'NIVEL A2 CONSOLIDADO';
+        verdictTitle = 'Nivel A2 (Elemental / Plataforma)';
+        verdictDescription = '¡Excelente base! Manejas con soltura las estructuras fundamentales de A1 y A2. Estás listo/a para dar el salto hacia el nivel B1 enfocándote en condicionales hipotéticos, voz pasiva, deducciones y vocabulario más natural.';
+      } else {
+        verdictBadge = scoreB1 === 6 ? 'NIVEL B1 SÓLIDO (LISTO PARA B1+ / B2)' : 'NIVEL B1 (INTERMEDIO)';
+        verdictTitle = scoreB1 === 6
+          ? 'Nivel B1 Consolidado — Proyección a B1+/B2'
+          : 'Nivel B1 (Intermedio)';
+        verdictDescription = scoreB1 === 6
+          ? '¡Felicitaciones! Has demostrado un dominio sobresaliente en los tres niveles evaluados (A1, A2 y B1). Tienes las bases gramaticales necesarias para desenvolverte con independencia y profundizar en estructuras de nivel intermedio-alto (B1+/B2).'
+          : '¡Muy buen trabajo! Tienes una comprensión sólida de las bases A1–A2 y manejas estructuras intermedias de nivel B1. Refinando los puntos específicos marcados abajo lograrás mayor precisión y fluidez.';
+      }
+
+      // Poblar UI de resultados
+      document.getElementById('res-student-name').textContent = state.studentName;
+      const todayStr = new Date().toLocaleDateString('es-ES', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+      document.getElementById('res-student-meta').textContent = state.studentGroup
+        ? `${state.studentGroup} • Evaluado el ${todayStr}`
+        : `Evaluado el ${todayStr}`;
+
+      document.getElementById('res-total-score').textContent = totalScore;
+      document.getElementById('res-percentage').textContent = `${percentage}%`;
+
+      document.getElementById('verdict-badge').textContent = verdictBadge;
+      document.getElementById('verdict-title').textContent = verdictTitle;
+      document.getElementById('verdict-description').textContent = verdictDescription;
+
+      // Barras por nivel
+      document.getElementById('score-a1-text').textContent = `${scoreA1}/7`;
+      document.getElementById('bar-a1').style.width = `${Math.round((scoreA1 / 7) * 100)}%`;
+
+      document.getElementById('score-a2-text').textContent = `${scoreA2}/7`;
+      document.getElementById('bar-a2').style.width = `${Math.round((scoreA2 / 7) * 100)}%`;
+
+      document.getElementById('score-b1-text').textContent = `${scoreB1}/6`;
+      document.getElementById('bar-b1').style.width = `${Math.round((scoreB1 / 6) * 100)}%`;
+
+      // Renderizar Falencias Detectadas
+      const weakContainer = document.getElementById('weak-areas-container');
+      weakContainer.innerHTML = '';
+
+      if (weakAreas.length === 0) {
+        weakContainer.innerHTML = `
+          <div class="p-5 rounded-2xl bg-sage-50 border border-sage-200 text-sage-700 text-sm font-medium">
+            ¡No se detectaron falencias en esta evaluación! Respondiste correctamente las 20 preguntas.
+          </div>
+        `;
+      } else {
+        weakAreas.forEach((item) => {
+          const badgeColor = item.level === 'A1'
+            ? 'bg-sage-100 text-sage-700'
+            : item.level === 'A2'
+              ? 'bg-rose-100 text-rose-600'
+              : 'bg-slateBlue-100 text-slateBlue-700';
+
+          const card = document.createElement('div');
+          card.className = 'p-5 rounded-2xl bg-white border border-rose-200/80 shadow-xs space-y-2.5';
+          card.innerHTML = `
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="font-semibold text-slateBlue-800 text-sm sm:text-base">${item.topic}</span>
+              <span class="px-2.5 py-0.5 rounded-full text-xs font-bold ${badgeColor}">Nivel ${item.level}</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slateBlue-600 italic">"${item.question}"</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs pt-1">
+              <div class="p-2.5 rounded-xl bg-rose-50 text-rose-600 border border-rose-100">
+                <strong>Tu respuesta:</strong> ${item.userAnswerText}
+              </div>
+              <div class="p-2.5 rounded-xl bg-sage-50 text-sage-700 border border-sage-100">
+                <strong>Respuesta correcta:</strong> ${item.correctAnswerText}
+              </div>
+            </div>
+            <p class="text-xs sm:text-sm text-slateBlue-700 bg-cream p-3 rounded-xl border border-slateBlue-100 leading-relaxed">
+              <strong>¿Por qué?</strong> ${item.explanation}
+            </p>
+          `;
+          weakContainer.appendChild(card);
+        });
+      }
+
+      // Renderizar Fortalezas Demostradas
+      const strengthsContainer = document.getElementById('strengths-container');
+      strengthsContainer.innerHTML = '';
+
+      if (strengths.length === 0) {
+        strengthsContainer.innerHTML = `
+          <p class="text-sm text-slateBlue-500">Empezaremos desde cero construyendo paso a paso cada una de estas bases.</p>
+        `;
+      } else {
+        strengths.forEach((item) => {
+          const pill = document.createElement('span');
+          pill.className = 'inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl bg-sage-50 border border-sage-200 text-xs sm:text-sm text-sage-700 font-medium';
+          pill.innerHTML = `
+            <span class="text-sage-600 font-bold">✓</span>
+            <span>[${item.level}] ${item.topic}</span>
+          `;
+          strengthsContainer.appendChild(pill);
+        });
+      }
+
+      // Construir resumen de texto plano listo para WhatsApp / Email
+      const weakListText = weakAreas.length > 0
+        ? weakAreas.map(w => `• [${w.level}] ${w.topic}`).join('\n')
+        : '• Ninguna falencia detectada (20/20)';
+
+      state.summaryTextForClipboard =
+`📋 *DICTAMEN DIAGNÓSTICO DE INGLÉS*
+*Carla Puyo's English Course*
+
+👤 *Estudiante:* ${state.studentName}${state.studentGroup ? `\n🏷️ *Grupo/Contacto:* ${state.studentGroup}` : ''}
+🎯 *Dictamen de Nivel:* ${verdictTitle}
+📊 *Puntaje Global:* ${totalScore}/20 (${percentage}%)
+   - Nivel A1: ${scoreA1}/7
+   - Nivel A2: ${scoreA2}/7
+   - Nivel B1: ${scoreB1}/6
+
+📌 *Temas específicos a priorizar:*
+${weakListText}`;
+
+      // Cambiar de pantalla
+      screenQuiz.classList.add('hidden');
+      screenResults.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    // Copiar resumen al portapapeles usando método compatible con iFrames
+    document.getElementById('btn-copy-summary').addEventListener('click', () => {
+      const textarea = document.createElement('textarea');
+      textarea.value = state.summaryTextForClipboard;
+      textarea.style.position = 'fixed';
+      textarea.style.opacity = '0';
+      document.body.appendChild(textarea);
+      textarea.select();
+      try {
+        document.execCommand('copy');
+        showToast('¡Resumen copiado! Ya puedes pegarlo y enviarlo por WhatsApp o correo.');
+      } catch (err) {
+        showToast('No se pudo copiar automáticamente. Usa el botón de Imprimir / PDF.', true);
+      }
+      document.body.removeChild(textarea);
+    });
+
+    // Imprimir o Guardar como PDF
+    document.getElementById('btn-print').addEventListener('click', () => {
+      window.print();
+    });
+
+    // Reiniciar prueba
+    document.getElementById('btn-restart').addEventListener('click', () => {
+      screenResults.classList.add('hidden');
+      screenWelcome.classList.remove('hidden');
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    });
+  </script>
+</body>
+</html>
